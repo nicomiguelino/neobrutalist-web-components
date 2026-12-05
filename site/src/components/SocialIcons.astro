@@ -18,14 +18,12 @@ const links = (config.social ?? []).map(({ label, href, icon }) => ({
 }))
 ---
 
-{
-  links.map(({ label, href, body }) => (
-    <a {href} rel="me noopener noreferrer" target="_blank" class="social-link">
-      <span class="sr-only">{label}</span>
-      <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" set:html={body} />
-    </a>
-  ))
-}
+{links.map(({ label, href, body }) => (
+  <a {href} rel="me noopener noreferrer" target="_blank" class="social-link">
+    <span class="sr-only">{label}</span>
+    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" set:html={body} />
+  </a>
+))}
 
 <style>
   .social-link {
